@@ -1,0 +1,27 @@
+// colors.scss
+// Brand palette — mirrors the theme colors defined in plugins/vuetify.js
+// so custom (non-Vuetify) elements reference the exact same tokens.
+
+$ems-color-primary: #004741;      // Cyprus
+$ems-color-primary-hover: #0B5D56;
+$ems-color-primary-dark: #00332F;
+
+$ems-color-sand: #F0EDE4;
+$ems-color-bg-light: #FAF8F3;
+$ems-color-surface-light: #FFFFFF;
+$ems-color-border: #E6E2D8;
+
+$ems-color-text: #1F2937;
+$ems-color-text-muted: #6B7280;
+
+$ems-color-success: #2E7D32;
+$ems-color-warning: #F9A825;
+$ems-color-error: #C62828;
+$ems-color-info: #0277BD;
+
+// Dark theme surfaces
+$ems-color-bg-dark: #0E1A18;
+$ems-color-surface-dark: #142A26;
+$ems-color-border-dark: #22423C;
+$ems-color-text-dark: #EDEEE9;
+$ems-color-text-muted-dark: #9BB0AC;

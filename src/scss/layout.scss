@@ -1,0 +1,178 @@
+// layout.scss
+// Styles for the persistent app shell (AppHeader, AppSidebar, App.vue main).
+@use './variables.scss' as *;
+@use './colors.scss' as *;
+@use './mixins.scss' as *;
+@use './typography.scss' as *;
+
+// ---------------------------------------------------------------- Header
+.app-header {
+  @include ems-gradient-primary;
+  box-shadow: $ems-shadow-header !important;
+
+  :deep(.v-toolbar__content) {
+    padding-inline: $ems-spacing-md;
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    color: white;
+    flex: 0 0 auto;
+  }
+
+  &__search {
+    max-width: 420px;
+
+    :deep(.v-field) {
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+    }
+    :deep(.v-field__input),
+    :deep(input) {
+      color: white;
+    }
+    :deep(.v-field__input input::placeholder) {
+      color: rgba(255, 255, 255, 0.75);
+    }
+    :deep(.v-icon) {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    @include ems-tablet-only {
+      display: none;
+    }
+  }
+
+  &__actions {
+    @include ems-flex-row($ems-spacing-xs, center, flex-end);
+  }
+
+  &__avatar-initials {
+    color: white;
+    font-family: $ems-font-heading;
+    font-weight: $ems-font-weight-semibold;
+    font-size: 0.8rem;
+  }
+
+  &__notif-empty {
+    text-align: center;
+    color: $ems-color-text-muted;
+    padding: $ems-spacing-lg 0;
+  }
+
+  :deep(.v-btn) {
+    color: white;
+  }
+}
+
+// --------------------------------------------------------------- Sidebar
+.app-sidebar {
+  border-inline-end: 1px solid $ems-color-border !important;
+  background: $ems-color-surface-light !important;
+
+  &__brand {
+    @include ems-flex-row($ems-spacing-sm, center, flex-start);
+    padding: $ems-spacing-lg $ems-spacing-md $ems-spacing-md;
+  }
+
+  &__brand-mark {
+    @include ems-flex-row(0, center, center);
+    width: 40px;
+    height: 40px;
+    border-radius: $ems-radius-md;
+    color: white;
+    flex-shrink: 0;
+    @include ems-gradient-primary;
+  }
+
+  &__brand-text {
+    font-family: $ems-font-heading;
+    font-weight: $ems-font-weight-bold;
+    font-size: 1.05rem;
+    color: $ems-color-primary;
+    white-space: nowrap;
+  }
+
+  &__divider {
+    margin-bottom: $ems-spacing-sm;
+  }
+
+  &__section {
+    padding: 0 $ems-spacing-sm $ems-spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__section-label {
+    font-size: 0.7rem;
+    font-weight: $ems-font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $ems-color-text-muted;
+    padding: $ems-spacing-sm $ems-spacing-sm $ems-spacing-xs;
+  }
+
+  &__item {
+    @include ems-flex-row($ems-spacing-sm, center, flex-start);
+    padding: 10px 12px;
+    border-radius: $ems-radius-md;
+    color: $ems-color-text;
+    text-decoration: none;
+    font-weight: $ems-font-weight-medium;
+    font-size: $ems-font-size-base;
+    transition: background $ems-transition-fast, color $ems-transition-fast, transform $ems-transition-fast;
+    cursor: pointer;
+
+    &:hover {
+      background: $ems-color-sand;
+    }
+
+    &--active,
+    &--router-active {
+      background: $ems-color-primary;
+      color: white;
+
+      &:hover {
+        background: $ems-color-primary-hover;
+      }
+    }
+
+    &--disabled {
+      color: $ems-color-text-muted;
+      cursor: default;
+
+      &:hover {
+        background: transparent;
+        transform: none;
+      }
+    }
+  }
+
+  &__item-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__collapse {
+    @include ems-flex-row(0, center, center);
+    padding: $ems-spacing-sm;
+    border-top: 1px solid $ems-color-border;
+  }
+}
+
+// ----------------------------------------------------------------- Main
+.app-main {
+  background: $ems-color-bg-light;
+  min-height: 100vh;
+
+  &__container {
+    padding: $ems-spacing-lg;
+    max-width: 1600px;
+
+    @include ems-mobile-only {
+      padding: $ems-spacing-md;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+// typography.scss
+// Premium enterprise type scale: Poppins for headings, Inter for body —
+// loaded via Google Fonts <link> tags in index.html.
+
+@use './colors.scss' as *;
+
+$ems-font-heading: 'Poppins', 'Segoe UI', Roboto, -apple-system, sans-serif;
+$ems-font-body: 'Inter', 'Segoe UI', Roboto, -apple-system, sans-serif;
+
+$ems-font-size-xs: 0.75rem;
+$ems-font-size-sm: 0.875rem;
+$ems-font-size-base: 0.9375rem;   // 15px body
+$ems-font-size-md: 1rem;
+$ems-font-size-lg: 1.125rem;      // 18px card titles
+$ems-font-size-xl: 1.5rem;
+$ems-font-size-2xl: 2rem;
+$ems-font-size-hero: 2.5rem;      // 40px large titles
+
+$ems-font-weight-regular: 400;
+$ems-font-weight-medium: 500;
+$ems-font-weight-semibold: 600;
+$ems-font-weight-bold: 700;
+
+body,
+.v-application {
+  font-family: $ems-font-body !important;
+  font-weight: $ems-font-weight-medium;
+  color: $ems-color-text;
+}
+
+.ems-heading,
+h1, h2, h3, h4,
+.v-card-title,
+.v-app-bar-title {
+  font-family: $ems-font-heading !important;
+  font-weight: $ems-font-weight-bold;
+  letter-spacing: -0.01em;
+}
+
+.ems-text-muted {
+  color: $ems-color-text-muted;
+  font-size: $ems-font-size-sm;
+}
+
+.ems-title-lg {
+  font-family: $ems-font-heading;
+  font-weight: $ems-font-weight-bold;
+  font-size: $ems-font-size-hero;
+  line-height: 1.15;
+}
+
+.ems-title-card {
+  font-family: $ems-font-heading;
+  font-weight: $ems-font-weight-semibold;
+  font-size: $ems-font-size-lg;
+}

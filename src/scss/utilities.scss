@@ -1,0 +1,38 @@
+// utilities.scss
+@use './variables.scss' as *;
+
+.ems-u-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ems-u-gap-sm { gap: $ems-spacing-sm; }
+.ems-u-gap-md { gap: $ems-spacing-md; }
+.ems-u-gap-lg { gap: $ems-spacing-lg; }
+
+.ems-u-gap-xs { gap: $ems-spacing-xs; }
+
+.ems-u-rounded-sm { border-radius: $ems-radius-sm; }
+.ems-u-rounded-md { border-radius: $ems-radius-md; }
+.ems-u-rounded-lg { border-radius: $ems-radius-lg; }
+.ems-u-rounded-xl { border-radius: $ems-radius-xl; }
+.ems-u-rounded-pill { border-radius: $ems-radius-pill; }
+
+.ems-u-full-width { width: 100%; }
+
+.ems-u-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ems-u-fade-enter-active,
+.ems-u-fade-leave-active {
+  transition: opacity $ems-transition-base, transform $ems-transition-base;
+}
+.ems-u-fade-enter-from,
+.ems-u-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}

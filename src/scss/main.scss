@@ -1,0 +1,11 @@
+// main.scss
+// Single entry point imported once in main.js. Order matters: tokens first,
+// then mixins (which depend on tokens), then typography/utilities, then
+// component-specific styles last so they can override utility classes if needed.
+@use './variables.scss' as *;
+@use './colors.scss' as *;
+@use './mixins.scss' as *;
+@use './typography.scss' as *;
+@use './utilities.scss' as *;
+@use './layout.scss' as *;
+@use './employee.scss' as *;

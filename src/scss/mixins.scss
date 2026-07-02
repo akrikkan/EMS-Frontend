@@ -1,0 +1,56 @@
+// mixins.scss
+@use './variables.scss' as *;
+@use './colors.scss' as *;
+
+// Standard "enterprise card" treatment: soft shadow, rounded corners,
+// smooth hover elevation.
+@mixin ems-card-surface {
+  background: $ems-color-surface-light;
+  border: 1px solid $ems-color-border;
+  border-radius: $ems-radius-lg;
+  box-shadow: $ems-shadow-card;
+  transition: box-shadow $ems-transition-base, transform $ems-transition-base, border-color $ems-transition-base;
+
+  &:hover {
+    box-shadow: $ems-shadow-hover;
+    transform: translateY(-3px);
+  }
+}
+
+// Subtle glassmorphism surface for header / hero overlays.
+@mixin ems-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+// Diagonal brand gradient used on stat cards / hero background.
+@mixin ems-gradient-primary($angle: 135deg) {
+  background: linear-gradient($angle, $ems-color-primary 0%, $ems-color-primary-hover 100%);
+}
+
+@mixin ems-mobile-only {
+  @media (max-width: $ems-breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin ems-tablet-only {
+  @media (max-width: $ems-breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin ems-laptop-down {
+  @media (max-width: $ems-breakpoint-laptop) {
+    @content;
+  }
+}
+
+@mixin ems-flex-row($gap: $ems-spacing-md, $align: center, $justify: flex-start) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
